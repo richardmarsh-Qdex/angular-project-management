@@ -1,0 +1,25 @@
+<div class="container">
+  <h2>Tasks</h2>
+  
+  <div class="add-task">
+    <input [(ngModel)]="newTask.title" placeholder="Task Title" />
+    <input [(ngModel)]="newTask.description" placeholder="Description" />
+    <input [(ngModel)]="newTask.assignee" placeholder="Assignee" />
+    <select [(ngModel)]="newTask.status">
+      <option>Todo</option>
+      <option>In Progress</option>
+      <option>Done</option>
+    </select>
+    <button (click)="addTask()">Add Task</button>
+  </div>
+
+  <div class="tasks-list">
+    <div *ngFor="let task of tasks" class="task-card">
+      <h3>{{ task.title }}</h3>
+      <p>{{ task.description }}</p>
+      <span class="assignee">Assigned to: {{ task.assignee }}</span>
+      <span class="status">{{ task.status }}</span>
+      <button (click)="deleteTask(task.id)">Delete</button>
+    </div>
+  </div>
+</div>
